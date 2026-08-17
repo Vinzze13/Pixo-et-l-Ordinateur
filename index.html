@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Atelier Informatique de Pixo 🤖</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes neonPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.4), inset 0 0 15px rgba(6, 182, 212, 0.2); }
+      50% { box-shadow: 0 0 35px rgba(236, 72, 153, 0.6), inset 0 0 25px rgba(99, 102, 241, 0.4); }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-15px) scale(1.05); }
+    }
+    .neon-box {
+      animation: neonPulse 6s infinite ease-in-out;
+    }
+    .animated-gradient-bg {
+      background-size: 200% 200%;
+      animation: gradientShift 10s ease infinite;
+    }
+    .floating-orb {
+      animation: floatOrb 8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#020617] text-slate-100 min-h-screen font-sans flex flex-col justify-between selection:bg-pink-500 selection:text-white overflow-x-hidden relative">
+
+  <!-- Orbes lumineux animés en arrière-plan -->
+  <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-indigo-600/15 rounded-full blur-[120px] pointer-events-none floating-orb"></div>
+  <div class="absolute top-1/3 right-1/5 w-[450px] h-[450px] bg-pink-600/10 rounded-full blur-[120px] pointer-events-none floating-orb" style="animation-delay: -3s;"></div>
+  <div class="absolute bottom-1/4 left-1/3 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none floating-orb" style="animation-delay: -5s;"></div>
+
+  <!-- En-tête futuriste ultra soigné -->
+  <header class="bg-slate-900/40 backdrop-blur-2xl border-b border-white/10 px-8 py-5 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] sticky top-0 z-50 flex flex-wrap items-center justify-between gap-4">
+    
+    <!-- Logo animé -->
+    <div class="flex items-center gap-4 cursor-pointer group" onclick="renderWelcomePage()">
+      <div class="relative">
+        <div class="absolute -inset-1.5 bg-gradient-to-r from-indigo-500 via-pink-500 to-cyan-400 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition duration-500 animated-gradient-bg"></div>
+        <div class="relative w-14 h-14 rounded-2xl bg-slate-950 border border-white/20 flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+          <span class="text-3xl filter drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]">🤖</span>
+        </div>
+      </div>
+      <div>
+        <h1 class="text-xl font-black tracking-wider bg-gradient-to-r from-white via-indigo-200 to-cyan-300 bg-clip-text text-transparent">Pixo & l'Ordinateur</h1>
+        <div class="flex items-center gap-2 mt-0.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee] animate-pulse"></span>
+          <p class="text-[10px] text-cyan-300/80 font-bold tracking-widest uppercase">Cyber Atelier v4.0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zone Coach, Score dynamique et Bouton Holographique -->
+    <div class="flex items-center gap-4">
+      
+      <!-- Bannière Coach & Score Néon -->
+      <div id="coach-header-banner" class="hidden md:flex items-center gap-4 bg-slate-950/60 border border-indigo-500/30 px-5 py-2.5 rounded-2xl text-xs shadow-2xl backdrop-blur-xl neon-box">
+        <div class="flex items-center gap-2">
+          <span class="text-base animate-bounce">🏆</span>
+          <span class="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Score :</span> 
+          <div class="bg-gradient-to-r from-amber-500/20 to-pink-500/10 border border-amber-500/40 px-3 py-1 rounded-xl shadow-[0_0_10px_rgba(245,158,11,0.2)]">
+            <span id="display-score" class="font-black text-amber-300 text-sm tracking-wide">0</span>
+            <span class="text-slate-400 text-[10px]">/100</span>
+          </div>
+        </div>
+        <div class="h-6 w-[1px] bg-gradient-to-b from-transparent via-white/20 to-transparent"></div>
+        <div class="max-w-xs truncate flex items-center gap-2">
+          <span class="text-pink-400 font-bold text-[10px] uppercase tracking-wider">Coach :</span>
+          <span id="display-note" class="italic text-slate-200 font-medium">Aucune remarque</span>
+        </div>
+      </div>
+
+      <!-- Bouton d'accès Espace Coach avec effet bordure néon fluide -->
+      <button onclick="renderCoachLogin()" class="relative group overflow-hidden rounded-2xl p-[1px] focus:outline-none shadow-[0_0_20px_rgba(99,102,241,0.3)] transition-all duration-300 hover:shadow-[0_0_30px_rgba(236,72,153,0.5)] hover:scale-105">
+        <span class="absolute inset-0 bg-gradient-to-r from-indigo-500 via-pink-500 to-cyan-400 rounded-2xl animated-gradient-bg"></span>
+        <span class="relative px-5 py-3 rounded-[15px] bg-[#030712] flex items-center gap-2 text-xs font-bold text-white transition-all duration-300 group-hover:bg-opacity-80">
+          <span class="text-sm">🔒</span> Espace Coach
+        </span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Contenu Principal -->
+  <main id="main-content" class="container mx-auto p-8 flex-grow flex flex-col justify-center relative z-10">
+    <!-- Le contenu dynamique s'injectera ici -->
+  </main>
+
+  <!-- Pied de page futuriste -->
+  <footer class="text-center py-6 text-xs text-slate-400 font-medium tracking-wider border-t border-white/5 bg-slate-950/80 backdrop-blur-2xl relative z-10">
+    <div class="flex items-center justify-center gap-3">
+      <span class="bg-gradient-to-r from-indigo-300 to-pink-300 bg-clip-text text-transparent font-semibold">Apprendre l'informatique en s'amusant 🚀</span>
+      <span class="text-slate-600">&bull;</span>
+      <span class="text-indigo-400 font-bold tracking-widest">Pixo CyberLab &copy; 2026</span>
+    </div>
+  </footer>
+
+  <!-- Scripts JavaScript complets pour tous les modules -->
+  <script src="js/moduleCoach.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/module1.js"></script>
+  <script src="js/module2.js"></script>
+  <script src="js/module3.js"></script>
+  <script src="js/module4.js"></script>
+  <script src="js/module5.js"></script>
+  <script src="js/module6.js"></script>
+  <script src="js/moduleIA.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Script de mise à jour synchronisée du score et des notes -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const savedScore = localStorage.getItem('coach_score');
+        const savedNote = localStorage.getItem('coach_note');
+        
+        if (savedScore !== null) {
+            const scoreEl = document.getElementById('display-score');
+            if (scoreEl) scoreEl.innerText = savedScore;
+        }
+        if (savedNote && savedNote.trim() !== "") {
+            const noteEl = document.getElementById('display-note');
+            if (noteEl) noteEl.innerText = savedNote;
+        }
+    });
+  </script>
+</body>
+</html>

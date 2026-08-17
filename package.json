@@ -1,0 +1,36 @@
+{
+  "name": "ordiajeune",
+  "version": "1.0.0",
+  "description": "Plateforme éducative interactive et ludique sur l'ordinateur et l'IA",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "author": "i.e.m.mascia@gmail.com, assisté par IA",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.pixo.ordiajeune",
+    "productName": "Pixo et l'Ordinateur",
+    "copyright": "Créé par i.e.m.mascia@gmail.com, assisté par IA",
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Pixo et l'Ordinateur"
+    },
+    "files": [
+      "**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  }
+}
